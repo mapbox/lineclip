@@ -5,6 +5,7 @@
 export function clipPolyline(points, bbox, result) {
 
     const len = points.length;
+    if (!len) return result || [];
     let codeA = bitCode(points[0], bbox),
         part = [],
         i, a, b, codeB, lastCode;
@@ -58,6 +59,7 @@ export function clipPolyline(points, bbox, result) {
 
 export function clipPolygon(points, bbox) {
 
+    if (!points.length) return [];
     let result, edge, prev, prevInside, i, p, inside;
 
     // clip against each side of the clip rectangle

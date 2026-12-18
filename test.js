@@ -77,3 +77,13 @@ test('still works when polygon never crosses bbox', () => {
 
     assert.deepEqual(result, []);
 });
+
+test('empty geometry can be clipped again', () => {
+    const bbox = [0, 0, 10, 10];
+    const empty = clipPolygon([[11, 11], [12, 11], [11, 12]], bbox);
+    assert.deepEqual(clipPolygon(empty, bbox), []);
+    assert.deepEqual(clipPolyline([], bbox), []);
+    const result = [[[1, 2], [3, 4]]];
+    assert.equal(clipPolyline([], bbox, result), result);
+    assert.deepEqual(result, [[[1, 2], [3, 4]]]);
+});
